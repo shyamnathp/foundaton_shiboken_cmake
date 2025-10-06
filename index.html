@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080, maximum-scale=1.0, user-scalable=no">
+
+  <title>Shiboken6Tools CMake Package</title>
+
+  <link rel="stylesheet" href="reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="css/qt-theme.css" id="theme">
+  <link rel="stylesheet" href="css/qt.css" id="theme">
+  <link rel="stylesheet" href="css/extras.css">
+
+  <!-- Theme used for syntax highlighted code -->
+  <link rel="stylesheet" href="reveal.js/plugin/highlight/monokai.css">
+
+  <!-- Printing and PDF exports -->
+  <script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+      var link = document.createElement( 'link' );
+      link.rel = 'stylesheet';
+      link.type = 'text/css';
+      link.href = 'reveal.js/css/print/pdf.css';
+      document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+    Reveal.configure({
+      width: 1920,
+      height: 1080,
+      margin: 0.5, // Adjust margins for better fit
+      pdfMaxPagesPerSlide: 1,
+      pdfSeparateFragments: false,
+    });
+  </script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <!--***************************************************************************-->
+      <section data-transition="slide-in fade-out">
+        <div style="
+          display: flex;
+          flex-direction: column;
+          align-items: left;
+          justify-content: center;
+          position: relative;">
+          <h3 style="position: relative; z-index: 1; text-align: left;">
+            <span style="color:#41CD52;">Shiboken6Tools</span> -
+            <span>CMake</span>
+            <span style="color:#1E90FF;">Package</span>
+          </h3>
+            <div style="font-size: 0.9em; color: #888; margin-bottom: 0.5em; position: relative; z-index: 1; text-align: left; font-style: italic;">
+            a convenient way to call shiboken from CMake
+            </div>
+          <hr class="qt-line" style="border: 2px solid #41CD52; width: 50%; margin: 10px 0; position: relative; z-index: 1;" />
+          <p class="x80" style="position: relative; z-index: 1; text-align: left;">
+            <i class="qt-green">Shyamnath</i> Premnadh<br/>
+          </p>
+        </div>
+      </section>
+      <!--***************************************************************************-->
+
+      <!-- Slide 1: Shiboken6 Recap & Motivation -->
+      <section data-transition="slide-in fade-out">
+        <div class="slide-grid slide-content">
+          <h2 class="accent">Shiboken6 <span class="blue">Recap</span> (1/2) 🚀</h2>
+          <ul>
+            <li class="fragment"><b>What is <span class="qt-green">Shiboken6</span>?</b>
+              <ul>
+                <li class="fragment">In-house, <span class="blue">generic tool</span> for generating Python bindings from <span class="cpp-light-blue">C++</span> code.</li>
+                <li class="fragment">Not limited to <span class="blue">Qt</span> – can be used for any C++ library.</li>
+              </ul>
+            </li>
+            <li class="fragment"><b>Why is it <span class="yellow">important</span>?</b>
+              <ul>
+                <li class="fragment">Enables <span class="blue">seamless integration</span> of C++ libraries into Python projects.</li>
+                <li class="fragment">Used by <span class="blue">PySide</span>, but also valuable for <span class="yellow">custom bindings</span>. <span class="fragment">😃</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section data-transition="slide-in fade-out">
+        <div class="slide-grid slide-content">
+          <h2 class="accent">Shiboken6 <span class="blue">Recap</span> (2/2) 🚀</h2>
+          <ul>
+        <li class="fragment"><b>How can you use <span class="qt-green">Shiboken6</span>?</b>
+          <ul>
+        <li class="fragment">Run the <code class="blue">shiboken6</code> binary directly from the command line.</li>
+        <li class="fragment">Use the <b>Shiboken Wizard</b> (GUI tool, <span class="yellow">commercial-only</span>).</li>
+          </ul>
+        </li>
+        <li class="fragment"><b>Drawback:</b>
+          <ul>
+        <li class="fragment"><span class="red">No standard way to invoke Shiboken6 directly from <b>CMake</b>.</span></li>
+        <li class="fragment">Users must write custom scripts or manual logic to integrate with build systems.</li>
+          </ul>
+        </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- New Slide: Benefits of Standardized CMake Integration -->
+      <!-- Slide: Shiboken6Tools (1/2) – New CMake Package -->
+      <section data-transition="slide-in fade-out">
+        <div class="slide-grid slide-content">
+          <h2 class="accent">Shiboken6Tools <span class="blue">(1/2)</span> <span class="fragment">🎉</span></h2>
+          <ul>
+        <li class="fragment"><b>What’s <span class="yellow">new</span>?</b>
+          <ul>
+            <li class="fragment"><code class="qt-green">Shiboken6Tools</code> now ships a <span class="blue">CMake function</span>: <b><code class="qt-green">shiboken_generator_create_binding()</code></b></li>
+            <li class="fragment">Users simply:
+          <ul>
+            <li class="fragment"><code class="blue">find_package(Shiboken6Tools REQUIRED)</code></li>
+            <li class="fragment">Call the function with their <span class="yellow">binding parameters</span>.</li>
+          </ul>
+            </li>
+          </ul>
+        </li>
+        </ul>
+        </div>
+      </section>
+
+      <!-- Slide: Shiboken6Tools (2/2) – Benefits -->
+      <section data-transition="slide-in fade-out">
+        <div class="slide-grid slide-content">
+          <h2 class="accent">Shiboken6Tools <span class="blue">(2/2)</span> <span class="fragment">✅</span></h2>
+          <ul>
+        <li class="fragment"><span class="qt-green">Minimal, clean</span> <code class="blue">CMakeLists.txt</code> files.</li>
+        <li class="fragment"><span class="qt-green">No extra files/scripts</span> needed in each project.</li>
+        <li class="fragment"><span class="qt-green">Easier for new users</span> and automation tools.</li>
+        <li class="fragment"><b>Seamless integration</b> with modern <span class="yellow">Python</span> build systems like <a href="https://github.com/scikit-build/scikit-build-core" class="blue">scikit-build-core</a>, which can discover <span class="blue">CMake packages</span> in the Python environment. <span class="fragment">🎯</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Slide 4: Future Improvements -->
+      <section data-transition="slide-in fade-out">
+        <div class="slide-grid slide-content">
+          <h2 class="accent">Future <span class="yellow">Improvements</span> <span class="fragment">✨</span></h2>
+          <ul>
+            <li class="fragment"><b>Potential <span class="yellow">enhancements</span>:</b>
+              <ul>
+                <li class="fragment">Automate <code class="blue">generated_sources</code> naming to reduce boilerplate.</li>
+                <li class="fragment">Smarter detection of <span class="blue">headers/typesystem</span> files.</li>
+                <li class="fragment">Better integration with <span class="blue">Qt/PySide</span> projects (auto-detect modules).</li>
+                <li class="fragment">Improved <span class="yellow">error messages</span> and documentation.</li>
+                <li class="fragment">Support for more advanced binding scenarios (custom hooks, etc). <span class="fragment">🚀</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Shiboken6Tools | Oct 6, 2025</span>
+    <span class="footer-author">Shyamnath Premnadh</span>
+  </div>
+  <script src="reveal.js/dist/reveal.js"></script>
+  <script src="reveal.js/plugin/markdown/markdown.js"></script>
+  <script src="reveal.js/plugin/highlight/highlight.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      transitionSpeed: 'fast',
+      width: 960,
+      height: 700,
+      margin: 0.1,
+      minScale: 0.5,
+      maxScale: 2.0,
+      plugins: [ RevealMarkdown, RevealHighlight ]
+    });
+  </script>
+</body>
+</html>
